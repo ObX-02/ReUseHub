@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reviews | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/reviews.css">
+</head>
+<body class="dash-page">
+
+  <div class="dash">
+
+    <!-- Sidebar (the same on every dashboard page) -->
+    <aside class="dash-side">
+      <a href="../index.html" class="dash-logo">♻️ <span>ReUseHub ♡</span></a>
+
+      <nav class="dash-menu" aria-label="Dashboard menu">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="my-listings.html">🏷️ My Listings</a>
+        <a href="requests.html">✉️ My Requests</a>
+        <a href="transactions.html">🤝 Transactions</a>
+        <a href="reviews.html" class="active">⭐ Reviews</a>
+        <a href="login.html">🚪 Log Out</a>
+      </nav>
+
+      <div class="dash-plant" aria-hidden="true">🪴</div>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- Header with the cat picture -->
+      <section class="welcome">
+        <div>
+          <h1>My Reviews</h1>
+          <p>A greener community, together ♡</p>
+        </div>
+        <img src="../images/cat.png" alt="Smiling cat peeking out of the leaves" onerror="this.remove()">
+      </section>
+
+      <!-- Numbers (worked out by reviews.js) -->
+      <section class="stats review-stats" aria-label="Your review numbers">
+        <article class="stat">
+          <span class="stat-icon">⭐</span>
+          <div>
+            <strong><span id="avg-rating">0</span> / 5</strong>
+            <span>Overall Rating</span>
+            <span class="stars" id="avg-stars" aria-hidden="true"></span>
+          </div>
+        </article>
+        <article class="stat">
+          <span class="stat-icon">💬</span>
+          <div><strong id="total-reviews">0</strong><span>Total Reviews</span></div>
+        </article>
+        <article class="stat">
+          <span class="stat-icon">🌿</span>
+          <div><strong id="positive">0%</strong><span>Positive Feedback</span></div>
+        </article>
+      </section>
+      <p class="small-note">Rating and positive feedback use the reviews you <strong>received</strong>. A review of 4 or 5 stars counts as positive.</p>
+
+      <!-- Write a review -->
+      <section class="panel" id="write-panel" hidden>
+        <h2>✍️ Leave a Review</h2>
+        <form id="review-form" novalidate>
+          <label for="review-transaction">Which handover?</label>
+          <select id="review-transaction"></select>
+
+          <fieldset class="rating-box">
+            <legend>Your rating</legend>
+            <div class="star-input">
+              <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars">★</label>
+              <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars">★</label>
+              <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars">★</label>
+              <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars">★</label>
+              <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star">★</label>
+            </div>
+          </fieldset>
+          <p class="error" id="rating-error" aria-live="polite"></p>
+
+          <label for="review-comment">Your feedback (optional)</label>
+          <textarea id="review-comment" rows="3" maxlength="500" placeholder="How was the handover? Be kind and honest ♡"></textarea>
+
+          <button type="submit" class="btn btn-green">Post Review ♡</button>
+        </form>
+      </section>
+      <p id="note" class="note-line" role="status"></p>
+
+      <!-- All / Received / Given (made by reviews.js) -->
+      <div class="tabs" id="tabs" role="group" aria-label="Filter reviews"></div>
+
+      <section class="review-list" id="review-list" aria-live="polite"></section>
+      <p id="empty" class="empty-box" hidden>🌱 No reviews here yet. Complete a handover to get started!</p>
+
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/reviews.js"></script>
+</body>
+</html>

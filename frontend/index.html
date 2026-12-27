@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">♻️ ReUseHub ♡</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/explore.html">Explore</a>
+      <a href="pages/donate.html">Donate</a>
+      <a href="pages/about.html">About</a>
+      <a href="pages/contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#search" class="pill" aria-label="Search">🔍</a>
+      <a href="pages/login.html" class="pill">👤 Login / Sign Up</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>One person’s<br><span>unused treasure,</span><br>another’s new favorite. ♡</h1>
+        <p>Discover pre-loved items, share what you no longer need, and make sustainability a little more beautiful. 🌿</p>
+        <div class="hero-buttons">
+          <a href="pages/explore.html" class="btn btn-green">Explore Items →</a>
+          <a href="pages/donate.html" class="btn btn-white">Share an Item ♡</a>
+        </div>
+      </div>
+      <img src="images/earth-cat.jpeg" alt="Smiling Earth and a cat" class="hero-image">
+      
+    </section>
+    <!-- Search -->
+    <form class="search" id="search" action="#">
+      <input type="search" name="q" placeholder="🔍 Search for items..." aria-label="Search for items">
+      <button type="submit" class="btn btn-green">Search</button>
+    </form>
+
+    <!-- Categories -->
+    <nav class="categories" aria-label="Categories">
+      <a href="pages/explore.html" class="category"><span class="category-icon">👕</span>Clothes</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">📖</span>Books</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">🏠</span>Home &amp; Living</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">💻</span>Electronics</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">👜</span>Bags</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">⚽</span>Sports</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">🧸</span>Toys</a>
+      <a href="pages/explore.html" class="category"><span class="category-icon">•••</span>More</a>
+    </nav>
+
+    <!-- Featured items and green banner (sample data for now) -->
+    <div class="content">
+      <section>
+        <div class="section-title">
+          <h2>⭐ Featured Items</h2>
+          <a href="pages/explore.html">View All →</a>
+        </div>
+        <div class="cards">
+        <article class="card">
+          <div class="card-image">
+            <span class="placeholder">🧶</span>
+            <img src="images/item-images/sweater.jpg" alt="" onerror="this.remove()">
+            <span class="badge">Available</span>
+          </div>
+          <div class="card-body">
+            <h3>Cozy Knit Sweater</h3>
+            <p>Clothes • Good Condition</p>
+            <span class="tag donate">🍃 Donate</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <span class="placeholder">📚</span>
+            <img src="images/item-images/books.jpg" alt="" onerror="this.remove()">
+            <span class="badge">Available</span>
+          </div>
+          <div class="card-body">
+            <h3>Set of Books</h3>
+            <p>Books • Like New</p>
+            <span class="tag exchange">⇄ Exchange</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <span class="placeholder">🪴</span>
+            <img src="images/item-images/plant.jpg" alt="" onerror="this.remove()">
+            <span class="badge">Available</span>
+          </div>
+          <div class="card-body">
+            <h3>Cute Plant Pot</h3>
+            <p>Home &amp; Living • Good Condition</p>
+            <span class="tag donate">🍃 Donate</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-image">
+            <span class="placeholder">🎧</span>
+            <img src="images/item-images/headphones.jpg" alt="" onerror="this.remove()">
+            <span class="badge">Available</span>
+          </div>
+          <div class="card-body">
+            <h3>Wireless Headphones</h3>
+            <p>Electronics • Like New</p>
+            <span class="tag exchange">⇄ Exchange</span>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <aside class="promo">
+        <h2>Together for a Greener Tomorrow ♡</h2>
+        <p>Give items a second life and help build a more sustainable community.</p>
+        <a href="pages/about.html" class="btn btn-green">Learn More →</a>
+        <span class="promo-art">🌱🌍</span>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Bottom strip -->
+  <footer class="footer">
+    <span>🍃 Reduce Waste</span>
+    <span>♻️ Support Sustainability</span>
+    <span>💚 Build Community</span>
+    <span>🛡️ Safe &amp; Trusted</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

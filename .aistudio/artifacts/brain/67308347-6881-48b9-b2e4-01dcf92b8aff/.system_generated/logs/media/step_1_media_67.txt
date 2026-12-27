@@ -1,0 +1,6 @@
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=re_use_hub_db
+DB_USER=reuse_app
+DB_PASSWORD=
+SECRET_KEY=

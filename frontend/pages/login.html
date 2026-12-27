@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body class="auth-page">
+
+  <main class="auth">
+
+    <!-- Left side: picture -->
+    <section class="auth-art">
+      <a href="../index.html" class="back">← Back to Home</a>
+
+      <!-- Delete this block if your picture already has the sign in it -->
+      <div class="brand-sign">
+        <strong>♻️ ReUseHub ♡</strong>
+        <span>Give · Share · Reuse</span>
+      </div>
+
+      <img src="../images/hugging-girl.png" alt="Girl and a cat hugging the smiling Earth" onerror="this.remove()">
+    </section>
+
+    <!-- Right side: form -->
+    <section class="auth-card">
+      <span class="leaf" aria-hidden="true">🌿</span>
+      <h1>Welcome Back! ♡</h1>
+      <p class="lead" id="login-lead">Let’s continue our journey towards a greener tomorrow ♡</p>
+
+      <form id="login-form" novalidate>
+        <!-- Who is logging in? -->
+        <fieldset class="role-toggle">
+          <legend class="sr-only">Log in as</legend>
+          <label><input type="radio" name="login_as" value="user" checked><span>👤 User</span></label>
+          <label><input type="radio" name="login_as" value="admin"><span>🛡️ Admin</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="email" class="sr-only">Email Address</label>
+          <div class="input-wrap">
+            <span class="icon" aria-hidden="true">✉️</span>
+            <input type="email" id="email" name="email" placeholder="Email Address" autocomplete="email">
+          </div>
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password" class="sr-only">Password</label>
+          <div class="input-wrap">
+            <span class="icon" aria-hidden="true">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password">
+            <button type="button" class="toggle" id="toggle-password" aria-label="Show password">👁️</button>
+          </div>
+          <p class="error" id="password-error" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn btn-green btn-block" id="login-button">Log In ›</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+
+      <p class="switch" id="signup-line">Don’t have an account? <a href="register.html">Sign Up ♡</a></p>
+    </section>
+
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

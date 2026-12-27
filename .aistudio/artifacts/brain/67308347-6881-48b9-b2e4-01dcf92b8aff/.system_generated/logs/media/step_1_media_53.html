@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/transactions.css">
+</head>
+<body class="dash-page">
+
+  <div class="dash">
+
+    <!-- Sidebar (the same on every dashboard page) -->
+    <aside class="dash-side">
+      <a href="../index.html" class="dash-logo">♻️ <span>ReUseHub ♡</span></a>
+
+      <nav class="dash-menu" aria-label="Dashboard menu">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="my-listings.html">🏷️ My Listings</a>
+        <a href="requests.html">✉️ My Requests</a>
+        <a href="transactions.html" class="active">🤝 Transactions</a>
+        <a href="reviews.html">⭐ Reviews</a>
+        <a href="login.html">🚪 Log Out</a>
+      </nav>
+
+      <div class="dash-plant" aria-hidden="true">🪴</div>
+    </aside>
+
+    <main class="dash-main">
+
+      <section class="page-head">
+        <div>
+          <h1>Transactions 🤝</h1>
+          <p>Arrange each handover, then both of you confirm it.</p>
+        </div>
+      </section>
+
+      <!-- In Progress / Completed (made by transactions.js) -->
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+
+      <section class="transaction-list" id="transaction-list" aria-live="polite"></section>
+
+      <p id="empty" class="empty-box" hidden></p>
+      <p id="note" class="note-line" role="status"></p>
+
+    </main>
+  </div>
+
+  <!-- Confirm handover -->
+  <dialog id="confirm-dialog">
+    <h2>Confirm the handover?</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-buttons">
+      <button type="button" id="confirm-cancel" class="btn btn-white">Not yet</button>
+      <button type="button" id="confirm-yes" class="btn btn-green">Yes, it happened</button>
+    </div>
+  </dialog>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/transactions.js"></script>
+</body>
+</html>

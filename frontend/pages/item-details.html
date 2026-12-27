@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/item-details.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="../index.html" class="logo">♻️ ReUseHub ♡</a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="explore.html" class="active">Explore</a>
+      <a href="donate.html">Donate</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="login.html" class="pill">👤 Login / Sign Up</a>
+  </header>
+
+  <main class="detail">
+    <a href="explore.html" class="back">← Back to Explore</a>
+
+    <!-- Shown when the item id is missing or wrong -->
+    <section id="not-found" class="not-found" hidden>
+      <span>🔍</span>
+      <h1>We couldn’t find that item</h1>
+      <p>It may have been withdrawn or moved to a new home already.</p>
+      <a href="explore.html" class="btn btn-green">Back to Explore</a>
+    </section>
+
+    <!-- The item (filled in by item-details.js) -->
+    <div id="item-view">
+      <div class="detail-grid">
+        <div class="photo">
+          <span id="item-emoji" class="photo-emoji"></span>
+          <img id="item-photo" alt="">
+        </div>
+
+        <section class="info">
+          <h1 id="item-name"></h1>
+          <span id="type-badge" class="type-badge"></span>
+
+          <dl class="facts">
+            <dt>🏷️ Category:</dt><dd id="item-category"></dd>
+            <dt>⭐ Condition:</dt><dd id="item-condition"></dd>
+            <dt>🕒 Posted:</dt><dd id="item-posted"></dd>
+          </dl>
+
+          <div class="about">
+            <h2>🌱 About this item</h2>
+            <p id="item-description"></p>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="owner-card">
+            <div class="owner-top">
+              <span id="owner-avatar" class="avatar"></span>
+              <div>
+                <h2 id="owner-name"></h2>
+                <p id="owner-since"></p>
+              </div>
+            </div>
+            <div class="owner-stats">
+              <p><strong id="owner-items"></strong><span>Items Listed</span></p>
+              <p><strong id="owner-feedback"></strong><span>Positive Feedback</span></p>
+            </div>
+          </div>
+
+          <button type="button" id="request-btn" class="btn btn-green">📅 Request Item</button>
+          <p id="status-note"></p>
+        </aside>
+      </div>
+
+      <div class="detail-bottom">
+        <section class="mini-card">
+          <h2>🌱 Item Details</h2>
+          <dl>
+            <dt>Condition:</dt><dd id="box-condition"></dd>
+            <dt>Category:</dt><dd id="box-category"></dd>
+            <dt>Type:</dt><dd id="box-type"></dd>
+          </dl>
+        </section>
+
+        <section class="cta">
+          <div>
+            <h2>Give it a<br>new home ♡</h2>
+            <p>Together for a greener tomorrow!</p>
+          </div>
+          <img src="../images/item-details.png" alt="Cat hugging the Earth" onerror="this.remove()">
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Request pop-up -->
+  <dialog id="request-dialog">
+    <form id="request-form" method="dialog">
+      <h2>Request this item ♡</h2>
+      <p id="dialog-item"></p>
+
+      <div id="exchange-box" hidden>
+        <label for="offered-item">Which of your items will you offer? *</label>
+        <select id="offered-item">
+          <option value="">Choose one of your items</option>
+        </select>
+      </div>
+
+      <label for="request-message">Message to the owner</label>
+      <textarea id="request-message" rows="4" placeholder="Hi! I would love to give this a good home..."></textarea>
+
+      <p id="request-error" role="alert"></p>
+
+      <div class="dialog-buttons">
+        <button type="button" id="cancel-btn" class="btn btn-white">Cancel</button>
+        <button type="submit" class="btn btn-green">Send Request ♡</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <strong>♻️ ReUseHub ♡</strong>
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="donate.html">Donate</a>
+    <span>Reuse More. Waste Less. Share Better. 🌿</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/item-details.js"></script>
+</body>
+</html>

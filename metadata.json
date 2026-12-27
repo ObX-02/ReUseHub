@@ -1,0 +1,6 @@
+{
+  "name": "ReUseHub",
+  "description": "Community reuse, exchange, and donation management system with complete frontend, PostgreSQL schema, Flask backend, and live integrated full-stack server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

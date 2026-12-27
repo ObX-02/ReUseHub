@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/donate.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="../index.html" class="logo">♻️ ReUseHub ♡</a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="donate.html" class="active">Donate</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="login.html" class="pill">👤 Login / Sign Up</a>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="donate-hero">
+      <div>
+        <h1>Give Your Beloved<br>Items a New Home ♡</h1>
+        <p>Your unused treasures could become someone else’s favorite things.</p>
+        <a href="#share" class="btn btn-green">Start Donating ↓</a>
+      </div>
+      <img src="../images/find-item.png" alt="Girl packing clothes and toys into a box">
+    </section>
+
+    <!-- How it works -->
+    <section class="how">
+      <h2>🌼 How it works 🌼</h2>
+      <div class="steps">
+        <article>
+          <h3><span>1</span> List an item</h3>
+          <p>Share something you no longer need.</p>
+          <div class="step-art">📦</div>
+        </article>
+        <article>
+          <h3><span>2</span> Find a recipient</h3>
+          <p>Someone interested sends a request.</p>
+          <img src="../images/find-receipt.png" alt="Girl requesting an item on a laptop">
+        </article>
+        <article>
+          <h3><span>3</span> Share the joy</h3>
+          <p>Arrange a handover and confirm it.</p>
+          <img src="../images/share-joy.png" alt="Two girls handing over a box">
+        </article>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <form class="share-form" id="share">
+      <div class="form-top">
+        <h2 id="form-title">🌱 Share Your Item</h2>
+        <div class="type-toggle">
+          <label><input type="radio" name="listing_type" value="Donation" checked><span>♥ Donate</span></label>
+          <label><input type="radio" name="listing_type" value="Exchange"><span>⇄ Exchange</span></label>
+        </div>
+      </div>
+
+      <label class="upload" id="drop-area">
+        <input type="file" id="image" name="image" accept="image/png, image/jpeg">
+        <img id="preview" alt="Preview of your item" hidden>
+        <strong>🖼️ Upload an image</strong>
+        <span>Drag &amp; drop or click to browse</span>
+        <small>JPG, PNG (Max 5MB)</small>
+      </label>
+
+      <div class="fields">
+        <label for="item_name">Item Name *</label>
+        <input type="text" id="item_name" name="item_name" placeholder="e.g. Backpack" required>
+
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          <option value="">Select a category</option>
+          <option>Clothes</option>
+          <option>Books</option>
+          <option>Home &amp; Living</option>
+          <option>Electronics</option>
+          <option>Bags</option>
+          <option>Sports</option>
+          <option>Toys</option>
+          <option>Others</option>
+        </select>
+
+        <label for="condition">Item Condition *</label>
+        <select id="condition" name="condition" required>
+          <option value="">Select condition</option>
+          <option>Like New</option>
+          <option>Good</option>
+          <option>Fair</option>
+        </select>
+
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="3" placeholder="Tell us more about your item..." required></textarea>
+
+        <button type="submit" class="btn btn-green" id="submit-btn">Publish Listing ♡</button>
+        <p id="message" role="status"></p>
+      </div>
+    </form>
+
+    <section class="kindness">
+      <span>🌍</span>
+      <div>
+        <h2>Small acts of kindness<br>create a greener world.</h2>
+        <p>Every reused item makes a difference. ♡</p>
+      </div>
+      <span>♻️</span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>♻️ ReUseHub ♡</strong>
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="donate.html">Donate</a>
+    <span>Reuse More. Waste Less. Share Better. 🌿</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/donate.js"></script>
+</body>
+</html>

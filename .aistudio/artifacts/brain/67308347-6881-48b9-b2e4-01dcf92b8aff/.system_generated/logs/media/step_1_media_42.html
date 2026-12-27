@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dash-page">
+
+  <div class="dash">
+
+    <!-- Admin sidebar (separate from the user dashboard) -->
+    <aside class="dash-side">
+      <a href="../index.html" class="dash-logo">♻️ <span>ReUseHub ♡</span></a>
+
+      <nav class="dash-menu" aria-label="Dashboard menu">
+        <a href="admin.html" class="active">🛡️ Admin Dashboard</a>
+        <a href="#moderation">🏷️ Listing Moderation</a>
+        <a href="#users">👥 User Management</a>
+        <a href="login.html">🚪 Log Out</a>
+      </nav>
+
+      <div class="dash-plant" aria-hidden="true">🪴</div>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- Shown to people who are not admins -->
+      <section id="denied" class="denied" hidden>
+        <span>🔒</span>
+        <h1>Admins only</h1>
+        <p>This page is only for ReUseHub admins.</p>
+        <a href="login.html" class="btn btn-green">Back to Log In</a>
+      </section>
+
+      <div id="admin-content">
+
+        <section class="page-head">
+          <div>
+            <h1>Admin Dashboard 🛡️</h1>
+            <p>Keep the community safe, friendly and tidy.</p>
+          </div>
+        </section>
+
+        <!-- Numbers -->
+        <section class="stats" aria-label="Site numbers">
+          <article class="stat">
+            <span class="stat-icon">👥</span>
+            <div><strong id="total-users">0</strong><span>Total Users</span></div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon">🏷️</span>
+            <div><strong id="total-listings">0</strong><span>Total Listings</span></div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon">🎁</span>
+            <div><strong id="total-donations">0</strong><span>Donations</span></div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon">⇄</span>
+            <div><strong id="total-exchanges">0</strong><span>Exchanges</span></div>
+          </article>
+        </section>
+
+        <!-- Donation / exchange split -->
+        <section class="panel">
+          <h2>📊 Donations and Exchanges</h2>
+          <div class="split" id="split" role="img" aria-label="Share of donations and exchanges"></div>
+          <p class="split-legend" id="split-legend"></p>
+          <div class="chips" id="status-chips"></div>
+        </section>
+
+        <!-- Listing moderation -->
+        <section class="panel">
+          <h2 id="moderation">🏷️ Listing Moderation</h2>
+          <div class="filters">
+            <input type="search" id="listing-search" placeholder="🔍 Search by item or owner" aria-label="Search listings">
+            <select id="listing-status" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option>Available</option>
+              <option>Reserved</option>
+              <option>Completed</option>
+              <option>Withdrawn</option>
+            </select>
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>Item</th><th>Owner</th><th>Type</th><th>Status</th><th>Posted</th><th>Action</th></tr>
+            </thead>
+            <tbody id="listing-rows"></tbody>
+          </table>
+          <p id="listing-empty" class="empty" hidden>🌱 No listings match.</p>
+        </section>
+
+        <!-- User management -->
+        <section class="panel">
+          <h2 id="users">👥 User Management</h2>
+          <div class="filters">
+            <input type="search" id="user-search" placeholder="🔍 Search by name or email" aria-label="Search users">
+          </div>
+          <table class="table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Role</th><th>Listings</th><th>Joined</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+          <p id="user-empty" class="empty" hidden>🌱 No users match.</p>
+        </section>
+
+        <p id="note" class="note-line" role="status"></p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Confirm an admin action -->
+  <dialog id="admin-dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <div class="dialog-buttons">
+      <button type="button" id="dialog-cancel" class="btn btn-white">Cancel</button>
+      <button type="button" id="dialog-confirm" class="btn btn-green">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Styles used only by the My Requests page */
+.request-list { display: grid; gap: 14px; }
+
+.request-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 20px;
+  background: #FDFBF3;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.request-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #F4D6C8;
+  font-size: 2rem;
+}
+
+.request-main { display: grid; gap: 8px; min-width: 0; }
+.request-main h2 { font-size: 1.4rem; line-height: 1.2; }
+.request-meta { font-size: 0.85rem; color: #6B7A6F; }
+
+.request-message {
+  padding: 10px 14px;
+  background: var(--sage);
+  border-radius: 16px;
+  line-height: 1.4;
+}
+
+.request-offer { font-weight: 700; }
+.request-contact { padding: 8px 14px; background: #F4D6C8; border-radius: 14px; font-weight: 700; }
+.request-contact a { text-decoration: underline; }
+.request-wait { font-weight: 700; }
+
+.request-side { display: grid; gap: 8px; justify-items: end; }
+.request-side .btn { width: 100%; padding: 8px 20px; font-size: 0.9rem; text-align: center; }
+.request-buttons { display: grid; gap: 8px; width: 140px; }
+
+.status-pending { background: #FBEBB5; }
+.status-accepted { background: #D5E8C8; }
+.status-rejected { background: #E6E2D0; color: #6B6A5A; }
+
+@media (max-width: 700px) {
+  .request-card { grid-template-columns: auto minmax(0, 1fr); }
+  .request-side { grid-column: 1 / -1; justify-items: stretch; grid-auto-flow: row; }
+  .request-buttons { width: auto; grid-template-columns: 1fr 1fr; }
+}

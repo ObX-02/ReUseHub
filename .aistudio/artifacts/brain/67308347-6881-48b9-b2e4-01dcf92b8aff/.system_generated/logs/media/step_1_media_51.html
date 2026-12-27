@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Requests | ReUseHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/requests.css">
+</head>
+<body class="dash-page">
+
+  <div class="dash">
+
+    <!-- Sidebar (the same on every dashboard page) -->
+    <aside class="dash-side">
+      <a href="../index.html" class="dash-logo">♻️ <span>ReUseHub ♡</span></a>
+
+      <nav class="dash-menu" aria-label="Dashboard menu">
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="my-listings.html">🏷️ My Listings</a>
+        <a href="requests.html" class="active">✉️ My Requests</a>
+        <a href="transactions.html">🤝 Transactions</a>
+        <a href="reviews.html">⭐ Reviews</a>
+        <a href="login.html">🚪 Log Out</a>
+      </nav>
+
+      <div class="dash-plant" aria-hidden="true">🪴</div>
+    </aside>
+
+    <main class="dash-main">
+
+      <section class="page-head">
+        <div>
+          <h1>My Requests ✉️</h1>
+          <p>Answer requests on your items and follow the ones you sent.</p>
+        </div>
+        <a href="explore.html" class="btn btn-green">🔍 Explore Items</a>
+      </section>
+
+      <!-- Received / Sent (made by requests.js) -->
+      <div class="tabs" id="tabs" role="group" aria-label="Received or sent"></div>
+
+      <section class="request-list" id="request-list" aria-live="polite"></section>
+
+      <p id="empty" class="empty-box" hidden></p>
+      <p id="note" class="note-line" role="status"></p>
+
+    </main>
+  </div>
+
+  <!-- Accept / reject confirmation -->
+  <dialog id="answer-dialog">
+    <h2 id="answer-title"></h2>
+    <p id="answer-text"></p>
+    <div class="dialog-buttons">
+      <button type="button" id="answer-cancel" class="btn btn-white">Cancel</button>
+      <button type="button" id="answer-confirm" class="btn btn-green">Confirm</button>
+    </div>
+  </dialog>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/requests.js"></script>
+</body>
+</html>

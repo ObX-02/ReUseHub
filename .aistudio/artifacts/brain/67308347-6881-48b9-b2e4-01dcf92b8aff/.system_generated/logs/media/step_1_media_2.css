@@ -1,0 +1,123 @@
+/* Styles shared by the Login and Register pages */
+.auth-page {
+  background:
+    radial-gradient(ellipse 45% 22% at 15% 100%, #CFE0B8 0 98%, transparent 100%),
+    radial-gradient(ellipse 40% 20% at 90% 100%, #DDEAD3 0 98%, transparent 100%),
+    linear-gradient(#F8F5EB 40%, #EAF1DC);
+  background-attachment: fixed;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  width: min(1200px, 94%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+/* ----- Left side ----- */
+.auth-art { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.auth-art img { width: 100%; max-height: 70vh; object-fit: contain; }
+.back { align-self: flex-start; font-weight: 700; }
+.back:hover { text-decoration: underline; }
+
+.brand-sign {
+  padding: 12px 34px;
+  background: #F4D6C8;
+  border: 3px solid #D9A88E;
+  border-radius: 16px;
+  text-align: center;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow);
+}
+.brand-sign strong { display: block; font: 2.2rem "Patrick Hand", cursive; }
+.brand-sign span { font-weight: 700; }
+
+/* ----- Form card ----- */
+.auth-card {
+  position: relative;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 36px 30px;
+  background: #FDFBF3;
+  border-radius: 40px;
+  box-shadow: 0 8px 30px rgba(52, 91, 67, 0.15);
+  text-align: center;
+}
+.leaf { position: absolute; top: -14px; right: 22px; font-size: 2.6rem; }
+.auth-card h1 { font-size: 2.6rem; }
+.lead { margin: 8px 0 24px; line-height: 1.4; }
+
+.field { margin-bottom: 8px; text-align: left; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 16px;
+  background: var(--white);
+  border: 2px solid #E4E8DA;
+  border-radius: 30px;
+  transition: border-color 0.2s;
+}
+.input-wrap:focus-within { border-color: var(--green); }
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.field.invalid .input-wrap { border-color: #D9786A; }
+
+.toggle { border: none; background: none; font-size: 1.2rem; cursor: pointer; }
+
+.error { min-height: 1.4em; padding-left: 18px; font-size: 0.85rem; font-weight: 700; color: #B5483A; }
+
+.btn-block { width: 100%; margin-top: 6px; padding: 14px; font-size: 1.15rem; }
+.form-message { min-height: 1.4em; margin-top: 12px; font-weight: 700; }
+.form-message.ok { color: var(--green); }
+
+.switch { margin-top: 18px; }
+.switch a { font-weight: 700; color: var(--green); }
+.switch a:hover { text-decoration: underline; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 800px) {
+  .auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .auth-art img { max-height: 260px; }
+  .auth-card { padding: 32px 22px 24px; }
+}
+
+/* ----- User / Admin switch on the Login page ----- */
+.role-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; border: none; }
+.role-toggle input { position: absolute; opacity: 0; }
+.role-toggle span {
+  display: inline-block;
+  padding: 9px 26px;
+  border: 2px solid var(--green);
+  border-radius: 30px;
+  background: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.role-toggle label:hover span { background: var(--sage); }
+.role-toggle input:checked + span { background: var(--green); color: var(--white); }
+.role-toggle input:focus-visible + span { outline: 3px solid #F4D6C8; }
